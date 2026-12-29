@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: Replace this page title with your name and role, e.g. Priyansh — Engineering Student & Developer. -->
+  <title>Priyansh — Engineering Student & Developer</title>
+  <!-- EDIT: Replace this meta description with a one-sentence summary of who you are and what you build. -->
+  <meta name="description" content="Priyansh is an engineering student exploring Python, data analysis and machine learning through practical projects.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      /* EDIT: Main page and text colours. Keep the paper/ink contrast high for readability. */
+      --paper: #F6F4EF;
+      --ink: #191919;
+      --muted: #5A5854;
+      --sand: #EAE6DD;
+      /* EDIT: The accent is used for links, details and calls to action. Try forest green: #1E4D3B. */
+      --accent: #C84B31;
+      --accent-dark: #9F3825;
+      --line: rgba(25, 25, 25, 0.17);
+      --line-strong: rgba(25, 25, 25, 0.34);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', Arial, sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --page-width: 1180px;
+      --gutter: clamp(22px, 5vw, 76px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { color: var(--paper); background: var(--accent); }
+
+    .skip-link {
+      position: absolute; top: 10px; left: 10px; z-index: 1000;
+      padding: 10px 14px; background: var(--ink); color: var(--paper);
+      transform: translateY(-150%); transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--page-width), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+    .eyebrow, .mono, .section-index, .project-meta, .timeline-date, .tag {
+      font-family: var(--mono); text-transform: uppercase; letter-spacing: .075em;
+      font-size: 10px; line-height: 1.5;
+    }
+    .eyebrow { color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--accent); display: inline-block; }
+    .section-heading {
+      display: grid; grid-template-columns: 130px 1fr; gap: 24px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--line-strong);
+      align-items: start;
+    }
+    .section-index { color: var(--accent); padding-top: 13px; }
+    .section-title { margin: 0; font: 400 clamp(42px, 6vw, 72px)/.98 var(--serif); letter-spacing: -.025em; }
+    .section-intro { max-width: 490px; margin: 17px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Navigation */
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(246, 244, 239, .96); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 50%; font: 400 17px var(--serif); }
+    .nav-right { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 30px); }
+    .nav-links a, .nav-contact { font-size: 11px; color: var(--muted); transition: color .2s ease; }
+    .nav-links a:hover, .nav-contact:hover { color: var(--accent); }
+    .nav-contact { color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+    .menu-toggle { display: none; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); width: 42px; height: 42px; cursor: pointer; }
+    .menu-toggle span { display: block; width: 17px; height: 1px; background: currentColor; margin: 5px auto; transition: transform .2s ease; }
+
+    /* Hero */
+    .hero { padding: clamp(74px, 11vw, 145px) 0 clamp(88px, 12vw, 150px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr); gap: clamp(35px, 8vw, 120px); align-items: end; }
+    .hero-kicker { margin: 0 0 26px; }
+    .hero h1 { max-width: 800px; margin: 0; font: 400 clamp(66px, 10.5vw, 136px)/.82 var(--serif); letter-spacing: -.045em; }
+    .hero h1 em { color: var(--accent); font-weight: 400; }
+    .hero-copy { max-width: 330px; padding-bottom: 8px; }
+    .hero-copy p { margin: 0; font-size: 15px; line-height: 1.9; color: var(--muted); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; padding: 0 19px; border: 1px solid var(--ink); font-size: 11px; font-weight: 700; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--ink); color: var(--paper); }
+    .button-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .button-secondary { background: transparent; }
+    .button-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .button .arrow { font-size: 15px; line-height: 1; }
+    .hero-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; margin-top: 72px; border-top: 1px solid var(--line); }
+    .status { display: flex; align-items: center; gap: 10px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #66836A; box-shadow: 0 0 0 4px rgba(102, 131, 106, .12); }
+    .hero-note { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+    /* About */
+    .section { padding: clamp(76px, 10vw, 124px) 0; }
+    .about-grid { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 8vw, 112px); margin-top: 54px; align-items: start; }
+    .portrait-wrap { max-width: 385px; position: relative; }
+    .portrait-frame { position: relative; aspect-ratio: 4 / 5; background: var(--sand); border: 1px solid var(--line-strong); padding: 11px; }
+    .portrait-inner { width: 100%; height: 100%; overflow: hidden; position: relative; background: #DDD6C9; }
+    .portrait-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .portrait-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(25, 25, 25, .55); text-align: center; }
+    .portrait-fallback strong { display: block; font: 400 clamp(70px, 10vw, 112px)/1 var(--serif); color: rgba(25, 25, 25, .64); }
+    .portrait-fallback span { display: block; margin-top: 12px; font: 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .portrait-caption { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    .about-copy { max-width: 650px; }
+    .about-lead { margin: -8px 0 24px; font: 400 clamp(30px, 4vw, 43px)/1.13 var(--serif); letter-spacing: -.015em; }
+    .about-copy > p:not(.about-lead) { margin: 0 0 17px; max-width: 590px; color: var(--muted); font-size: 14px; }
+    .snapshot { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+    .snapshot-item { padding: 19px 16px 21px 0; }
+    .snapshot-item + .snapshot-item { padding-left: 17px; border-left: 1px solid var(--line); }
+    .snapshot-label { display: block; margin-bottom: 11px; color: var(--accent); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .snapshot-value { color: var(--ink); font-size: 11px; line-height: 1.7; }
+
+    /* Work */
+    .work-list { margin-top: 30px; border-top: 1px solid var(--line); }
+    .project-row { display: grid; grid-template-columns: 68px minmax(0, 1fr) minmax(150px, .42fr); gap: 28px; padding: 31px 0 34px; border-bottom: 1px solid var(--line); transition: padding .22s ease, background .22s ease; }
+    .project-row:hover { padding-left: 12px; padding-right: 12px; background: rgba(234, 230, 221, .42); }
+    .project-number { color: var(--accent); font: 11px var(--mono); padding-top: 8px; }
+    .project-main { min-width: 0; }
+    .project-topline { display: flex; gap: 15px; align-items: baseline; flex-wrap: wrap; }
+    .project-title { margin: 0; font: 400 clamp(29px, 4vw, 43px)/1.05 var(--serif); letter-spacing: -.015em; }
+    .project-meta { color: var(--muted); }
+    .project-description { max-width: 620px; margin: 14px 0 17px; color: var(--muted); font-size: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+    .project-side { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 20px; padding-top: 8px; }
+    .project-kind { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 15px; }
+    .project-links a { font: 10px var(--mono); color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: color .2s ease; }
+    .project-links a:hover { color: var(--accent); }
+
+    /* Experience / education */
+    .timeline { margin-top: 43px; }
+    .timeline-item { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 44px; padding: 25px 0 29px; border-bottom: 1px solid var(--line); }
+    .timeline-date { color: var(--accent); padding-top: 5px; }
+    .timeline-content h3 { margin: 0; font: 400 30px/1.1 var(--serif); }
+    .timeline-org { margin: 7px 0 14px; color: var(--muted); font-size: 12px; }
+    .timeline-content ul { display: grid; gap: 6px; margin: 0; padding-left: 17px; color: var(--muted); font-size: 12px; }
+    .timeline-content li::marker { color: var(--accent); }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 45px; }
+    .skill-group { padding-top: 17px; border-top: 1px solid var(--line-strong); }
+    .skill-group h3 { margin: 0 0 20px; color: var(--accent); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+    .skill-group p { margin: 0; font: 400 clamp(22px, 2.5vw, 29px)/1.35 var(--serif); }
+    .skill-group .small-note { margin-top: 13px; color: var(--muted); font: 11px/1.7 var(--sans); }
+
+    /* Highlights */
+    .highlights { padding: 0 0 clamp(76px, 10vw, 124px); }
+    .highlight-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+    .highlight { padding: 23px 22px 24px 0; }
+    .highlight + .highlight { padding-left: 22px; border-left: 1px solid var(--line); }
+    .highlight-label { display: block; margin-bottom: 12px; color: var(--accent); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .highlight strong { display: block; font: 400 27px/1.1 var(--serif); }
+    .highlight p { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+
+    /* Contact / footer */
+    .contact-section { padding: clamp(76px, 10vw, 124px) 0 46px; background: var(--sand); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr); gap: 60px; align-items: end; }
+    .contact-title { max-width: 720px; margin: 18px 0 24px; font: 400 clamp(58px, 9vw, 112px)/.88 var(--serif); letter-spacing: -.04em; }
+    .contact-title em { color: var(--accent); font-weight: 400; }
+    .contact-copy { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-aside { border-top: 1px solid var(--line-strong); padding-top: 18px; }
+    .contact-aside-label { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+    .email-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 13px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
+    .email-line a { font: 400 clamp(19px, 2.7vw, 28px)/1.2 var(--serif); overflow-wrap: anywhere; }
+    .copy-button { flex: 0 0 auto; border: 1px solid var(--ink); background: transparent; padding: 9px 11px; color: var(--ink); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .copy-button:hover { background: var(--ink); color: var(--paper); }
+    .social-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .social-links a { font-size: 11px; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: clamp(70px, 10vw, 120px); padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); font: 9px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    .back-top { color: var(--ink); }
+    .back-top:hover { color: var(--accent); }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 200; padding: 12px 16px; background: var(--ink); color: var(--paper); font: 10px var(--mono); letter-spacing: .04em; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Small screens */
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero-copy { max-width: 470px; }
+      .hero h1 { max-width: 690px; }
+      .about-grid { grid-template-columns: minmax(180px, .75fr) minmax(0, 1.25fr); gap: 35px; }
+      .snapshot { grid-template-columns: 1fr; }
+      .snapshot-item, .snapshot-item + .snapshot-item { padding: 14px 0; border-left: 0; }
+      .snapshot-item + .snapshot-item { border-top: 1px solid var(--line); }
+      .project-row { grid-template-columns: 42px minmax(0, 1fr); gap: 18px; }
+      .project-side { grid-column: 2; flex-direction: row; align-items: center; padding-top: 0; }
+      .timeline-item { grid-template-columns: 130px minmax(0, 1fr); gap: 25px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 46px; }
+      .contact-aside { max-width: 560px; }
+    }
+    @media (max-width: 620px) {
+      html { scroll-padding-top: 72px; }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-right { gap: 12px; }
+      .nav-contact { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        padding: 16px var(--gutter) 22px; background: var(--paper);
+        border-bottom: 1px solid var(--line-strong); align-items: stretch; flex-direction: column; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+      .hero { padding-top: 76px; }
+      .hero h1 { font-size: clamp(62px, 16vw, 92px); }
+      .hero-foot { align-items: flex-start; flex-direction: column; margin-top: 55px; }
+      .section-heading { grid-template-columns: 1fr; gap: 8px; }
+      .section-index { padding-top: 0; }
+      .about-grid { grid-template-columns: 1fr; }
+      .portrait-wrap { max-width: 330px; }
+      .about-copy { padding-top: 5px; }
+      .project-row { padding: 25px 0 27px; }
+      .project-row:hover { padding-left: 7px; padding-right: 7px; }
+      .project-title { font-size: 34px; }
+      .project-side { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+      .timeline-date { padding-top: 0; }
+      .timeline-content h3 { font-size: 28px; }
+      .skills-grid { grid-template-columns: 1fr; gap: 24px; }
+      .highlight-strip { grid-template-columns: 1fr; }
+      .highlight, .highlight + .highlight { padding: 19px 0; border-left: 0; }
+      .highlight + .highlight { border-top: 1px solid var(--line); }
+      .email-line { align-items: flex-start; flex-direction: column; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <!-- EDIT: Replace the initials and name here if you want a different monogram or display name. -->
+      <a class="brand" href="#top" aria-label="Priyansh, home">
+        <span class="brand-mark">P.</span>
+        <span>Priyansh</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+        </nav>
+        <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="eyebrow hero-kicker">Engineering student · Learning by building</p>
+          <!-- EDIT: Replace this headline with a clear, human description of what you do. -->
+          <h1 id="hero-title">I make sense<br>of things with<br><em>code.</em></h1>
+        </div>
+        <div class="hero-copy reveal">
+          <!-- EDIT: Replace this introduction with 1–2 short sentences about your focus and the work you want to do. -->
+          <p>I’m Priyansh, an engineering student exploring data, software and the questions that sit between them. I like learning a concept properly, then putting it to work in a project.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">View selected work <span class="arrow" aria-hidden="true">↘</span></a>
+            <!-- EDIT: Replace the PDF path with your resume file, or change the link to #contact if you do not have one yet. -->
+            <a class="button button-secondary" href="assets/priyansh-resume.pdf" target="_blank" rel="noopener">Résumé <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot reveal">
+        <!-- EDIT: Update your current location and availability, e.g. Based in Meerut · Open to internships. -->
+        <div class="status"><span class="status-dot" aria-hidden="true"></span> Based in Meerut, India · Open to learning and collaboration</div>
+        <div class="hero-note">Python / Data / Problem solving</div>
+      </div>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div class="section-heading reveal">
+        <div class="section-index">01 / About</div>
+        <div>
+          <h2 class="section-title" id="about-title">A little about me.</h2>
+          <p class="section-intro">The short version: I’m early in my career, curious about how things work, and most interested in learning through real projects.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <figure class="portrait-wrap reveal">
+          <div class="portrait-frame">
+            <div class="portrait-inner">
+              <!-- EDIT: Replace the src with your portrait filename, e.g. images/priyansh.jpg. Keep the image inside this folder or update the path. -->
+              <img src="images/priyansh.jpg" alt="Portrait of Priyansh" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
+              <div class="portrait-fallback" hidden><div><strong>P.</strong><span>Add your portrait here</span></div></div>
+            </div>
+          </div>
+          <!-- EDIT: Replace this caption with a short location, date, or personal note if you like. -->
+          <figcaption class="portrait-caption"><span>Priyansh</span><span>Meerut, India</span></figcaption>
+        </figure>
+        <div class="about-copy reveal">
+          <!-- EDIT: Rewrite this bio in your own voice. Keep it specific: what you study, what you are learning, and what kind of problems interest you. -->
+          <p class="about-lead">I’m interested in the point where clear thinking meets practical technology.</p>
+          <p>I’m studying engineering at GLA University and building my foundations in Python, SQL and data analysis. Lately, much of my learning has been around working with data using Pandas and NumPy, exploring patterns, and understanding how machine-learning models make predictions.</p>
+          <p>I’m still figuring out which problems I want to spend years working on. For now, I’m focused on getting the fundamentals right, making useful things, and being able to explain the choices behind my work.</p>
+          <div class="snapshot" aria-label="Personal snapshot">
+            <div class="snapshot-item">
+              <span class="snapshot-label">Based in</span>
+              <!-- EDIT: Replace with your current city and country. -->
+              <div class="snapshot-value">Meerut, India</div>
+            </div>
+            <div class="snapshot-item">
+              <span class="snapshot-label">Learning now</span>
+              <!-- EDIT: Update this with the technologies or subjects you are currently studying. -->
+              <div class="snapshot-value">Machine learning, classification and data storytelling</div>
+            </div>
+            <div class="snapshot-item">
+              <span class="snapshot-label">Away from code</span>
+              <!-- EDIT: Replace with 2–3 genuine interests outside work or study. -->
+              <div class="snapshot-value">Books, films and finding good music</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="work" aria-labelledby="work-title">
+      <div class="section-heading reveal">
+        <div class="section-index">02 / Selected work</div>
+        <div>
+          <h2 class="section-title" id="work-title">Things I’ve worked on.</h2>
+          <p class="section-intro">A few builds and studies. I care more about what I learned and what the work actually does than a long list of tools.</p>
+        </div>
+      </div>
+      <div class="work-list">
+        <article class="project-row reveal">
+          <div class="project-number">01</div>
+          <div class="project-main">
+            <div class="project-topline">
+              <!-- EDIT: Replace the project title with the real name of your project. -->
+              <h3 class="project-title">SupoClip</h3>
+              <!-- EDIT: Change the year or status to match the project's actual timeline. -->
+              <span class="project-meta">In progress · 2026</span>
+            </div>
+            <!-- EDIT: Replace this with one plain-English sentence explaining the problem, what you built, and your contribution. -->
+            <p class="project-description">A hands-on product build where I’m working through the full process of turning an idea into a usable tool, from project setup to implementation.</p>
+            <!-- EDIT: Keep only the tools you genuinely used on this project. -->
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web</span><span class="tag">Product build</span></div>
+          </div>
+          <div class="project-side">
+            <span class="project-kind">Personal project</span>
+            <div class="project-links">
+              <!-- EDIT: Replace # with the actual live demo URL. Remove this link if there is no demo. -->
+              <a href="#contact">Live / progress</a>
+              <!-- EDIT: Replace # with this project's GitHub repository URL. -->
+              <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row reveal">
+          <div class="project-number">02</div>
+          <div class="project-main">
+            <div class="project-topline">
+              <!-- EDIT: Replace this placeholder title with a data analysis or Python project you have completed. -->
+              <h3 class="project-title">Data, in context</h3>
+              <!-- EDIT: Replace with the project year. -->
+              <span class="project-meta">2026</span>
+            </div>
+            <!-- EDIT: Replace this sentence with the dataset/problem, your analysis, and the outcome or insight. -->
+            <p class="project-description">An exploratory data analysis study: start with a real question, clean the dataset, look for patterns, and communicate what the numbers do—and do not—say.</p>
+            <!-- EDIT: Adjust these tags to match the tools used in this project. -->
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Visualization</span></div>
+          </div>
+          <div class="project-side">
+            <span class="project-kind">Data analysis</span>
+            <div class="project-links">
+              <!-- EDIT: Replace # with a published notebook, dashboard, or project demo URL. -->
+              <a href="#contact">View project</a>
+              <!-- EDIT: Replace # with the repository URL for this project. -->
+              <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row reveal">
+          <div class="project-number">03</div>
+          <div class="project-main">
+            <div class="project-topline">
+              <!-- EDIT: Replace this placeholder with a real SQL, database, or machine-learning project. -->
+              <h3 class="project-title">A question worth querying</h3>
+              <!-- EDIT: Replace with the project year. -->
+              <span class="project-meta">2026</span>
+            </div>
+            <!-- EDIT: Replace this sentence with the exact use case, what you implemented, and what you learned. -->
+            <p class="project-description">A small, focused study using structured data to answer a practical question, with the queries and reasoning kept clear enough for someone else to follow.</p>
+            <!-- EDIT: Adjust these tags to match the tools used in this project. -->
+            <div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Data modelling</span></div>
+          </div>
+          <div class="project-side">
+            <span class="project-kind">Database study</span>
+            <div class="project-links">
+              <!-- EDIT: Replace # with the case study or project page URL. -->
+              <a href="#contact">Case study</a>
+              <!-- EDIT: Replace # with the repository URL for this project. -->
+              <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading reveal">
+        <div class="section-index">03 / Experience & education</div>
+        <div>
+          <h2 class="section-title" id="experience-title">Where I’m learning.</h2>
+          <p class="section-intro">A simple record of the places, people and projects that are shaping how I work.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <!-- EDIT: Replace the education dates with your actual start and expected graduation years. -->
+          <div class="timeline-date">2025 — Present</div>
+          <div class="timeline-content">
+            <!-- EDIT: Change this title to your exact degree and branch. -->
+            <h3>Undergraduate Engineering Student</h3>
+            <!-- EDIT: Replace with your institution name, campus and any relevant specialization. -->
+            <p class="timeline-org">GLA University · Mathura, India</p>
+            <ul>
+              <!-- EDIT: Replace with a specific course, subject or academic focus. -->
+              <li>Building a foundation in programming, databases and computer science fundamentals.</li>
+              <!-- EDIT: Replace with an academic project, club, or achievement that you can explain in an interview. -->
+              <li>Exploring data science through Python practice, analysis and introductory machine learning.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <!-- EDIT: Replace this date with when you volunteered. -->
+          <div class="timeline-date">2025 — 2026</div>
+          <div class="timeline-content">
+            <!-- EDIT: Replace with your exact role or title. -->
+            <h3>Student Volunteer</h3>
+            <!-- EDIT: Replace with the official event and organizer name. -->
+            <p class="timeline-org">Deviation Hackathon · GLA University</p>
+            <ul>
+              <!-- EDIT: Replace with the specific responsibility you handled during the event. -->
+              <li>Volunteered as part of a student-run hackathon and supported the event team.</li>
+              <!-- EDIT: Replace with one concrete thing you learned, contributed or helped coordinate. -->
+              <li>Got a closer view of how student teams take an idea from a brief to a working demonstration.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading reveal">
+        <div class="section-index">04 / Skills & tools</div>
+        <div>
+          <h2 class="section-title" id="skills-title">What I use.</h2>
+          <p class="section-intro">A working set of skills, not a scorecard. I’m adding depth to these as I build and practise.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Programming & data</h3>
+          <!-- EDIT: List only the languages and data skills you can comfortably discuss or demonstrate. -->
+          <p>Python<br>SQL<br>Data analysis<br>Exploratory analysis</p>
+          <p class="small-note">Comfortable with the fundamentals; continuing to build fluency through projects.</p>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Libraries & concepts</h3>
+          <!-- EDIT: Update with the libraries, frameworks or concepts you have actually used. -->
+          <p>Pandas<br>NumPy<br>Data visualization<br>ML fundamentals</p>
+          <p class="small-note">Currently learning more about classification and model evaluation.</p>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Tools & workflow</h3>
+          <!-- EDIT: Update this list with your real development tools and platforms. -->
+          <p>MySQL<br>Git & GitHub<br>Jupyter Notebook<br>VS Code</p>
+          <p class="small-note">Add tools here only when they are part of your regular workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights container" aria-label="Highlights">
+      <div class="highlight-strip reveal">
+        <div class="highlight">
+          <span class="highlight-label">Practice</span>
+          <!-- EDIT: Replace this number with your current, verifiable problem-solving count or delete this highlight. -->
+          <strong>50+ problems</strong>
+          <p>LeetCode practice completed so far.</p>
+        </div>
+        <div class="highlight">
+          <span class="highlight-label">Current focus</span>
+          <!-- EDIT: Replace with the topic you are working on most right now. -->
+          <strong>Data science</strong>
+          <p>Moving from analysis into machine learning.</p>
+        </div>
+        <div class="highlight">
+          <span class="highlight-label">Next step</span>
+          <!-- EDIT: Replace with an upcoming goal, certification, event, or side project. -->
+          <strong>Build & publish</strong>
+          <p>Turning practice projects into work people can try.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="eyebrow">Have a question or an idea?</p>
+            <h2 class="contact-title" id="contact-title">Let’s start<br>a <em>conversation.</em></h2>
+            <!-- EDIT: Replace with a short, natural closing note about the opportunities or conversations you welcome. -->
+            <p class="contact-copy">I’m glad to connect with people working on thoughtful projects, student teams, internships and early-career opportunities. Send me a note and tell me what you’re working on.</p>
+          </div>
+          <div class="contact-aside reveal">
+            <span class="contact-aside-label">Email is best</span>
+            <div class="email-line">
+              <!-- EDIT: Replace this address in both the mailto link and the data-email attribute with your real email. -->
+              <a href="mailto:priyansh@example.com" id="email-address">priyansh@example.com</a>
+              <!-- EDIT: Keep data-email exactly the same as the email address shown to the left. -->
+              <button class="copy-button" type="button" id="copy-email" data-email="priyansh@example.com">Copy email</button>
+            </div>
+            <span class="contact-aside-label">Find me elsewhere</span>
+            <div class="social-links" style="margin-top: 13px;">
+              <!-- EDIT: Replace each # with your real profile URL. Remove any network you do not use. -->
+              <a href="https://www.linkedin.com/in/yourusername/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://www.instagram.com/yourusername/" target="_blank" rel="noopener">Instagram ↗</a>
+              <a href="https://x.com/yourusername" target="_blank" rel="noopener">X ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="footer-bottom">
+          <!-- EDIT: Update your displayed name if it differs from the header. The year updates automatically. -->
+          <span>© <span id="current-year">2026</span> Priyansh</span>
+          <span>Made with care, and a little too much coffee.</span>
+          <a class="back-top" href="#top">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="copy-toast" role="status" aria-live="polite">Email copied to clipboard.</div>
+
+  <script>
+    // Mobile navigation: opens the menu and closes it after a section is selected.
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    function closeMenu() {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      navLinks.classList.remove('open');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+      navLinks.classList.toggle('open', !isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    // Reveal content as it enters the viewport. Content remains visible if this API is unavailable.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    // Copy email with a fallback for browsers that do not support the Clipboard API.
+    const copyButton = document.getElementById('copy-email');
+    const toast = document.getElementById('copy-toast');
+    let toastTimer;
+
+    copyButton.addEventListener('click', async () => {
+      const email = copyButton.dataset.email;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = email;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'absolute';
+          temporaryInput.style.left = '-9999px';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!copied) throw new Error('Clipboard copy failed');
+        }
+        toast.textContent = 'Email copied to clipboard.';
+      } catch (error) {
+        toast.textContent = 'Copy failed — select the email address instead.';
+      }
+      toast.classList.add('show');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2300);
+    });
+
+    // Keep the footer year current without needing an annual edit.
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
