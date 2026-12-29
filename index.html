@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: Update the browser tab title when you change your displayed name or role. -->
+  <title>Priyansh — Computer Science Student & Builder</title>
+  <!-- EDIT: Replace this description with a short, accurate summary of your current work. -->
+  <meta name="description" content="Priyansh is a B.Tech Computer Science student at GLA University, exploring Python, data, and practical software projects.">
+  <meta name="theme-color" content="#F3ECE1">
+  <meta property="og:type" content="website">
+  <!-- EDIT: Keep the social preview title and description aligned with the page title and meta description. -->
+  <meta property="og:title" content="Priyansh — Computer Science Student & Builder">
+  <meta property="og:description" content="A workbench of projects, experiments, notes, and things I am learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- EDIT: Change the visible name and monogram in PORTFOLIO_DATA.identity below. -->
+      <a class="brand" href="#home" aria-label="Priyansh, go to homepage">
+        <span class="brand-mark">P</span>
+        <span class="brand-copy"><strong data-bind="name">Priyansh</strong><small data-bind="shortRole">B.Tech CS Student</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Education</a><a href="#craft">Toolkit</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="clock-pill" id="localClock" aria-label="Your local time">--:--</span>
+        <button class="icon-button command-open" id="commandOpen" type="button" aria-label="Open quick actions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.4 4.4M8.5 10.8h4.6"/></svg><span>Quick find</span><kbd>⌘K</kbd></button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour theme"><svg class="icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#work">Selected work</a><a href="#about">About me</a><a href="#journey">Education</a><a href="#craft">Toolkit</a><a href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-topline"><span class="eyebrow">Independent work log / 2026</span><span class="hero-index">CS student · GLA University · 01—05</span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="availability"><span class="dot" aria-hidden="true"></span><span data-bind="availability">Open to internships & project collaborations</span></div>
+            <!-- EDIT: Personalise this headline directly; it is intentionally written as a human statement, not a job title. -->
+            <h1 id="heroTitle">I learn by <em>making</em> things work.</h1>
+            <!-- EDIT: Update the short introduction in PORTFOLIO_DATA.identity.intro. -->
+            <p class="hero-intro" data-bind="intro">I'm Priyansh, a second-year Computer Science student at GLA University. I learn by building small projects, pulling apart how they work, and improving them one step at a time.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#work">Explore my work <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="btn btn-soft" href="#contact">Get in touch <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+              <a class="btn" href="#journey">My education</a>
+            </div>
+            <div class="hero-footnote"><span><i></i><span data-bind="location">India</span></span><span><i></i>B.Tech CS · Class of 2029</span><span><i></i>Python / Data / Software</span></div>
+          </div>
+
+          <aside class="workbench reveal" aria-label="Current personal project snapshot">
+            <div class="workbench-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Personal workbench / 001</span><span>↗</span></div>
+            <div class="workbench-main">
+              <div class="workbench-label"><span>Current exploration</span><span class="build-state">In progress</span></div>
+              <h2 class="workbench-title">SupoClip<span style="color:#D9AD76">.</span></h2>
+              <p class="workbench-subtitle">Exploring a self-hosted workflow for turning long videos into shorter, captioned clips.</p>
+              <div class="pipeline" aria-label="Conceptual video workflow">
+                <div class="pipeline-connector" aria-hidden="true"></div>
+                <div class="pipeline-step"><b>01 / INPUT</b><strong>Source video</strong><span>Start with long-form media</span></div>
+                <div class="pipeline-step"><b>02 / FIND</b><strong>Useful moments</strong><span>Explore clip selection</span></div>
+                <div class="pipeline-step"><b>03 / OUTPUT</b><strong>Short clips</strong><span>Captions and framing</span></div>
+              </div>
+              <div class="workbench-bottom"><span>Learning the codebase · Docker Compose</span><span class="mini-orbit" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="workbench-caption"><span>01 / Personal build log</span><strong>Not a finished product</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-label="Areas of interest">
+      <div class="ribbon-track" aria-hidden="true">
+        <div class="ribbon-group"><span>Python</span><b>✳</b><span>Data exploration</span><b>✳</b><span>SQL & databases</span><b>✳</b><span>Project building</span><b>✳</b><span>Machine learning foundations</span><b>✳</b><span>Learning in public</span><b>✳</b></div>
+        <div class="ribbon-group"><span>Python</span><b>✳</b><span>Data exploration</span><b>✳</b><span>SQL & databases</span><b>✳</b><span>Project building</span><b>✳</b><span>Machine learning foundations</span><b>✳</b><span>Learning in public</span><b>✳</b></div>
+      </div>
+    </div>
+
+    <section class="section" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">01 / The workbench</span><h2 id="workTitle">One thing in progress.<br><em>More to come.</em></h2></div>
+          <p>I use personal projects to understand how tools fit together. This is the current build I can talk about honestly—what it does, why I set it up, and what I'm learning.</p>
+        </div>
+        <div class="work-tools reveal">
+          <div class="filter-tabs" role="group" aria-label="Filter projects">
+            <button class="filter-tab" type="button" data-project-filter="all" aria-pressed="true">All work</button>
+            <button class="filter-tab" type="button" data-project-filter="web" aria-pressed="false">Personal builds</button>
+          </div>
+          <span class="work-count" id="projectCount" aria-live="polite">01 project</span>
+        </div>
+        <div id="projectGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">02 / Behind the screen</span>
+          <!-- EDIT: Rewrite this heading and the paragraphs below to reflect your own story. -->
+          <h2 id="aboutTitle">Curious about systems. <em>Happier when I can build one.</em></h2>
+          <!-- EDIT: The main biography is stored in PORTFOLIO_DATA.identity.bio. -->
+          <p data-bind="bio">I'm a second-year B.Tech Computer Science student at GLA University. I like understanding how software works, then testing that understanding by building something useful.</p>
+          <p>I’m especially interested in data science because it combines problem-solving with evidence: start with a question, inspect the data, and see what it actually says. I prefer learning hands-on and understanding the decisions behind a project rather than treating the code as a black box.</p>
+          <div class="principles">
+            <div class="principle"><b>Start with the problem.</b><p>Get clear on what needs to work before adding tools or complexity.</p></div>
+            <div class="principle"><b>Know what I build.</b><p>Learn the code well enough to explain the choices, not just show the result.</p></div>
+          </div>
+        </div>
+        <aside class="now-card reveal" aria-label="What Priyansh is currently doing">
+          <div class="now-top"><span>Current status / personal notes</span><span class="live">Live notes</span></div>
+          <h3>Right now.</h3>
+          <!-- EDIT: Update the Building, Learning, Reading and Outside fields in PORTFOLIO_DATA.identity. -->
+          <div class="now-list">
+            <div class="now-item"><span>Building</span><p data-bind="currentlyBuilding">SupoClip — a personal setup to explore a self-hosted video clipping workflow.</p></div>
+            <div class="now-item"><span>Learning</span><p data-bind="currentlyLearning">Python, SQL, Pandas, NumPy, and the foundations of machine learning.</p></div>
+            <div class="now-item"><span>Exploring</span><p data-bind="currentlyExploring">Data analysis, classification, and practical ways to turn an idea into a working tool.</p></div>
+            <div class="now-item"><span>Off-screen</span><p data-bind="interests">The gym, anime, and making room to reset between study sessions.</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="journey" aria-labelledby="journeyTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">03 / Learning path</span><h2 id="journeyTitle">The degree behind <em>the curiosity.</em></h2></div>
+          <p>Formal study gives me the fundamentals. Projects help me find out where those fundamentals hold up—and where I need to go deeper.</p>
+        </div>
+        <div id="educationList" class="reveal"></div>
+      </div>
+    </section>
+
+    <section class="section" id="craft" aria-labelledby="craftTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">04 / Tools I use</span><h2 id="craftTitle">The current <em>toolkit.</em></h2></div>
+          <p>A practical list, not a scorecard. Some are tools I use regularly; others are areas I'm strengthening through coursework and small builds.</p>
+        </div>
+        <div class="skills-layout">
+          <aside class="skills-note reveal"><b>Useful over impressive.</b><p>I care more about knowing when and why to use a tool than collecting a long list of names. This stack will change as I learn.</p></aside>
+          <div class="skills-groups reveal" id="skillsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <span class="eyebrow">05 / Open channel</span>
+            <!-- EDIT: Change the closing line and availability in PORTFOLIO_DATA.identity. -->
+            <h2 id="contactTitle">Have a good problem? <em>Let's talk.</em></h2>
+            <p>I'm open to internships, project collaborations, and conversations with people building useful things. A short note with some context is always welcome.</p>
+            <div class="contact-actions">
+              <button class="btn btn-primary" id="copyEmail" type="button">Copy email <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+              <!-- EDIT: Update the email in PORTFOLIO_DATA.identity.email; this address is filled from the same config. -->
+              <a class="btn btn-outline" id="emailDirect" href="mailto:priyansh.0.0.07.0@gmail.com">priyansh.0.0.07.0@gmail.com</a>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <p class="form-title">Send a short note</p>
+            <div class="form-field"><label for="formName">Your name</label><input id="formName" name="name" autocomplete="name" placeholder="Name" aria-describedby="nameError" required><span class="field-error" id="nameError"></span></div>
+            <div class="form-field"><label for="formEmail">Your email</label><input id="formEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="emailError" required><span class="field-error" id="emailError"></span></div>
+            <div class="form-field"><label for="formMessage">What would you like to talk about?</label><textarea id="formMessage" name="message" placeholder="A little context goes a long way…" aria-describedby="messageError" required></textarea><span class="field-error" id="messageError"></span></div>
+            <button class="form-submit" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+            <p class="form-note">This opens your email app with the details filled in. Nothing is stored on this website.</p>
+          </form>
+        </div>
+        <footer class="footer">
+          <span>© <span id="yearNow">2026</span> <span data-bind="name">Priyansh</span> · Built carefully, one iteration at a time.</span>
+          <!-- EDIT: Manage all profile URLs in PORTFOLIO_DATA.socials. -->
+          <div class="footer-socials" id="footerSocials"></div>
+          <a class="back-top" href="#home">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle">
+    <div class="dialog-top"><span>Project notes / case study</span><button class="dialog-close" type="button" data-close-case aria-label="Close project notes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body" id="caseBody"></div>
+  </dialog>
+
+  <dialog class="command-dialog" id="commandDialog" aria-label="Quick actions">
+    <div class="command-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.4 4.4"/></svg><input id="commandInput" type="search" placeholder="Search a section or action…" autocomplete="off" aria-label="Search commands"><span class="mono" style="font-size:8px;color:var(--muted)">ESC</span></div>
+    <div class="command-list" id="commandList"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
