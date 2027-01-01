@@ -133,7 +133,7 @@ Some things I plan to explore:
 The goal isn't to make the portfolio look finished. It's to keep making the work behind it better.
 
 ---
-
+ 
 ## `10 / CONNECT`
 
 <div align="center">
